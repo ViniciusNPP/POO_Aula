@@ -1,0 +1,305 @@
+########################### AULA 2 ##############################
+O que uma classe precisa ter:
+    Atributos (O que a classe tem)
+        Cor, Modelo, Tampada...
+    Métodos (O que ele faz)
+        Escreve, Rabisca, Desenha...
+    Estado atual (Como ele está agora)
+        Escrevendo, Destampada, Sem tinta...
+
+Instaciar uma classe:
+    Transforma uma classe em um objeto. 
+        EX: caneta = nova Caneta
+            caneta.cor = "Vermelho"
+            caneta.ponta = 0.7
+            caneta.tampada = False
+            caneta.escrever()
+
+CLASSE: Define os atributos e métodos que serão compartilhados com um objeto.
+    Ex: A forma de um bolo
+OBJETO: É a instância de uma classe.
+    Ex: O bolo feito da forma de bolo
+
+########################### AULA 3 ##############################
+O que o "this." faz?
+    Ele referencia o objeto que foi chamado.
+    Ex.: 
+        Na main:
+            Caneta c1 = new Caneta()
+            c1.cor = "Azul"
+        Na classe caneta:
+            System.out.print(this.cor) /*Vai mostrar a cor("Azul") do objeto(c1)*/
+
+########################### AULA 4 ##############################
+Visibilidade de um obejto:
+    Indicam o nível de acesso aos componentes de uma classe, e os níveis são:
+    + (público/public) - todo mundo pode ver e usar
+    - (privado/private) - somente a classe atual pode usar
+    # (protegido/protected) - a classe atual e suas sub-classe podem usar
+
+Como usar a Visibilidade?
+    Classe Caneta {
+        public String cor;
+        public String marca;
+        private float ponta;
+        protected int carga;
+        protected boolean tampada;
+
+        public void escrever(){
+
+        }
+
+        private void tampar(){
+
+        }
+    }
+
+########################### AULA 6 ##############################
+Como acessar dados privados?
+    Use getters para pegar o valor da variável privada
+    Ex.: caneta.getCarga() //retorna o valor de carga
+
+Como mudar os dados privados?
+    Use setters para mudar o valor de uma variável privada
+    Ex.: caneta.setCarga(80) // agora a carga = 80
+
+O que é um construtor?
+    É uma forma de dar valores a variáveis da classe na hora que instaciar um objeto
+    Ex.:
+        public class Caneta() {
+            String cor;
+            String modelo;
+            boolean tampada;
+
+            public Caneta(){
+                this.cor = "Azul";
+                this.modelo = "BIC";
+                this.tampada = true;
+            }
+        }
+
+        public class main(){
+            Caneta caneta = new Caneta() //Já terá a cor, modelo e tampada preenchido na hora da instanciação.
+        }
+    
+    Também é possível passar parâmetros para o construtor
+    Ex.:
+        public class Caneta() {
+            String cor;
+            String modelo;
+            boolean tampada;
+
+            public Caneta(String cor, String modelo, boolean tampada){
+                this.cor = cor;
+                this.modelo = modelo;
+                this.tampada = tampada;
+            }
+        }
+
+        public class main(){
+            Caneta caneta = new Caneta("Azul", "BIC", true) //Na hora da instanciação você já define os atributos da classe
+        }
+
+########################### AULA 7 ##############################
+PILAR DO ENCAPSULAMENTO
+    Oculta partes independentes da implementação do mundo exterior
+    Cria uma interface que permite que várias classes implementem seus métodos, mas a interface não detalha esses métodos, apenas os criam.
+
+    Vantagens:
+        1- Cria padrões
+        2- Protege o código do usuário e o contrário
+        3- Torna mudanças invisíveis
+        4- Fácil reutilização
+        5- Redução de efeitos colatereais
+    
+    Como encapsular?
+        1- Criar uma classe com atributos privados ou protegidos
+        2- Na interface, os métodos serão públicos
+        3- Na classe terá os mesmos métodos públicos além dos getters e setters privados
+
+        Ex.:
+        Interface Controlador {
+            public abstrado método ligar()
+            public abstrado método desligar()
+            public abstrado método abrirMenu()
+            public abstrado método fecharMenu()
+            public abstrado método ligarMudo()
+            public abstrado método desligarMudo()
+            public abstrado método aumentarVolume()
+            public abstrado método diminuirVolume()
+            public abstrado método play()
+            public abstrado método pause()
+        }
+
+        public class ControleRemoto implementa Controlador{
+            private Atributos
+
+            public getters e setters
+
+            public Método nome_do_método() {
+                Código
+            }
+        }
+
+########################### AULA 8 ##############################
+RELACIONAMENTO DE CLASSES
+
+    AGREGAÇÃO:
+        É quando vc atribui a uma variável de outra classe um objeto de uma outra classe.
+        Ex.:
+            Public class main(){
+                
+            }
+
+########################### AULA 10 ##############################
+HERANÇA
+    É quando uma classe herda os atributos e métodos de outra classe.
+    Ex.:
+        public class Animal {
+            String nome;
+            int idade;
+
+            public void fazerBarulho() {
+                System.out.println("Animal faz barulho");
+            }
+        }
+
+        public class Cachorro extends Animal {
+            public void fazerBarulho() {
+                System.out.println("Cachorro late");
+            }
+        }
+
+        public class main() {
+            Cachorro cachorro = new Cachorro();
+
+            cachorro.nome = "Rex";      //Herdou da classe animal
+            cachorro.idade = 5;         // Herdou da classe animal
+            cachorro.fazerBarulho();    // Saída: Cachorro late
+        }
+
+    A classe Animal pode ser chamada de superclasse, pai, mãe ou progenitora, as classes que herdam dela são chamadas de subclasses, filhos ou descendentes.
+
+########################### AULA 11 ##############################
+ARVÓRE DE HERANÇA
+    Conceitos:
+        1- Raiz: É a classe que não herda de nenhuma outra classe.
+        2- Folha: É a classe que não possui filhos
+        3- Filho: É a classe que herda de outra classe
+        4- Descendente: É a classe que herda de outra classe, mas não é filha direta.
+        5- Ancestral: É a classe que é avô ou mais antigo de outra classe.
+            Exemplo: A - AA - AAA
+            A é pai de AA e AA é pai de AAA
+            A é ancestral de AAA, mas não é pai direto
+            AAA é descendente de A, mas não é filho direto e é uma folha
+
+TIPOS DE HERANÇA
+    1- Herança de implementação
+        É quando a subclasse herda atributos e métodos da superclasse, mas não adiciona nada novo
+    
+    2- Herença para diferença
+        É quando a subclasse herda atributos e métodos da superclasse, mas adiciona coisas novas ou sobrescreve os métodos da superclasse.
+
+ABSTRATO E FINAL
+    1- CLASSE ABSTRADA
+        É uma classe que não pode ser instanciada, ou seja, não pode ser usada para criar objetos diretamente. Ela serve como base para outras classes.
+        Ex.: 
+            public abstract class Animal {
+                private String nome;
+                private int idade;
+                private String especie;
+            }
+
+    2- MÉTODO ABSTRATO
+        É um método que não possui ação, implementação, apenas define o método que vai ser implementado nas subclasses.
+        Ex.:
+            public abstract class Animal {
+                private String nome;
+                private int idade;
+                private String especie;
+                
+                public abstract void fazerBarulho();
+            }
+
+    3- CLASSE FINAL
+        É uma classe que não pode ter filhos
+        Ex.:
+            public final class Bulldog_frances extends Cachorro {
+                ...
+            }
+
+    4- MÉTODO FINAL
+        É um método que não pode ser sobrescrito nas subclasses
+        Ex.:
+            public class Cachorro extends Animal{
+                private String nome;
+                private int idade;
+                private String especie;
+                
+                public abstract void fazerBarulho();
+                
+                public final void fazerAniversario() {
+                    setIdade(getIdade() + 1);
+                    System.out.println("Feliz aniversário " + getNome() + "! Agora você tem " + getIdade() + " anos.");
+                }
+            }
+
+########################### AULA 12 ##############################
+POLIMORFISMO
+    É a capacidade de um obejto fazer mais de uma coisa.
+
+ASSINATURA DO MÉTODO
+    São a capacidade e o tipo de parâmetro de um método (não importa o tipo do retorno)
+    Ex.:
+        public void calcMedia(int a, int b){
+            return (a+b)/3;
+        }
+        public void calcMedia(int c, int d){
+            return (c+d);
+        }
+        #Ambos métodos possuem a mesma assinatura, pois o tipo e quantidade de parâmetro são iguais.
+
+POLIMORFISMO DE SOBREPOSIÇÃO
+    É quando um método da classe mãe é sobrescrito na classe filha coma a mesma assinatura.
+    Ex.:
+        public abstract class Animal {
+            private String raca;
+            private String especie;
+            private int idade;
+
+            public abstract void locomover();
+            public abstract void comer();
+            public abstract void beber();
+        }
+
+        public class Cachorro extends Animal {
+            private String tipoPelo;
+
+            @Override   #Para sobrescrever um método da classe mãe no java
+            public void locomover(){
+                System.out.println("Cachorro corre");
+            }
+
+            public void brincar(){
+                System.out.println("Cachorro brinca");
+            }
+        }
+        #Agora na classe cachorro o método locomover vai printar a mensagem, mas se outra classe filha chamar o método locomover vai acontecer nada, pois a classe é abstratada.
+
+POLIMORFISMO DE SOBRECARGA
+    É quando métodos com o mesmo nome possuem assinaturas diferentes.
+    Ex.:
+        public class cachorro extend Lobo{
+            public void reagir(String frase){
+
+            }
+            public void reagir(int hora, int min){
+
+            }
+            public void reagir(boolean dono){
+
+            }
+            public void reagir(float peso, float altura){
+
+            }
+        }

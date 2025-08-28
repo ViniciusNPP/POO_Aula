@@ -1,0 +1,58 @@
+1- Classificar dois objetos ao meu redor
+    class Mesa {
+        string Cor;
+        string Material;
+        int Gavetas;
+        bool Gaveta_aberta
+        float Largura;
+        float Comprimento;
+        float Altura;
+
+        function Abrir_gaveta(){
+            if (Gavetas){
+                Gaveta_aberta = True
+            } else {
+                System.out.println("ERRO")
+            }
+        }
+
+        function Fecgar_gaveta(){
+            if (Gavetas && Gaveta_aberta){
+                Gaveta_aberta = False
+            } else {
+                System.out.println("ERRO")
+            }
+        }
+    }
+
+    class Garrafa {
+        string Cor;
+        string Material;
+        bool Cheia;
+        bool Tampada;
+        string Liquido;
+
+        function Beber() {
+            if (Cheia) {
+                System.out.println("Você bebeu ", Liquido, ".");
+            } else {
+                System.out.println("ERRO")
+            }
+        }
+
+        function Tampar(){
+            if (!Tampada) {
+                Tamapada = True
+            } else {
+                System.out.println("ERRO")
+            }
+        }
+
+        function Destampar(){
+            if (Tampada) {
+                Tamapada = False
+            } else {
+                System.out.println("ERRO")
+            }
+        }
+    }

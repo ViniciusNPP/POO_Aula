@@ -1,0 +1,32 @@
+QUESTÕES QUE EU ERREI
+
+    EXERCÍCIO 3:
+    Marque a alternativa incorreta com relação ao conceito de classe e objeto em Programação Orientada a Objeto:
+
+    A- Uma classe é instância de um objeto 
+    (FALSO, na verdade é o contrário, o objeto é instância de uma classe)
+
+    B- Um objeto é uma contrução de software que encapsula estado e comportamento 
+    (VERDADEIRO, pois o objeto vai herdar tudo que a classe defineiu, atributos e comportamentos)
+
+    C- Uma classe define os atributos e comportamentos compartilhados por um tipo de obejto 
+    (VERDADEIRO, todo objeto que instânciar uma classe terá os comportamentos e atributos da classe)
+
+    D- Em uma linguagem de POO pura, tudo é um objeto, desde os tipos mais básicos 
+    (VERDADEIRO, tudo pode ser um objeto em POO)
+
+    EXERCÍCIO 8:
+    Correlacione a coluna da esquerda com a coluna da direita:
+
+    (1) Classe              (2)define oq uma entidade pode fazer com o objeto
+    (2) Interface           (4)instanciação de uma classe
+    (3) Construtor          (1)Define os atributos e comportamentos compartilhados
+    (4) Objeto              (3)utilizado para inicializar um obejto
+
+    EXERCÍCIO 12:
+    Quando se utiliza o conceito de encapsulamento da POO, enquanto a _____ define os detalhes internos do componente, a _____ lista os serviços fornecidos por ele.
+
+    A- interface - implementação
+    B- classe - implementação
+    C- interface - classe
+    D- implementação - interface (VERDADEIRO)
